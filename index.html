@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MẬT MÃ 22/12 – Điện Báo Lịch Sử</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Oswald:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-charcoal: #191c18;
+      --bg-olive: #232920;
+      --paper-kraft: #dcd1b8;
+      --paper-aged: #cfc2a5;
+      --ink-dark: #1c1b17;
+      --ink-muted: #555043;
+      --brass: #b88c3a;
+      --stamp-red: #962720;
+      --signal-amber: #d49b27;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background-color: var(--bg-charcoal);
+      color: var(--ink-dark);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-image:
+        radial-gradient(rgba(184, 140, 58, 0.06) 1px, transparent 0),
+        linear-gradient(180deg, #1d211b 0%, #151814 100%);
+      background-size: 24px 24px, 100% 100%;
+    }
+    .font-stencil {
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.04em;
+    }
+    .font-telegraph {
+      font-family: 'Courier Prime', monospace;
+    }
+    .dispatch-sheet {
+      background-color: var(--paper-kraft);
+      background-image:
+        linear-gradient(to bottom, rgba(28, 27, 23, 0.03), rgba(28, 27, 23, 0.08));
+      border: 2px solid #2b2923;
+      box-shadow:
+        inset 0 0 0 2px rgba(184, 140, 58, 0.35),
+        0 8px 24px rgba(0, 0, 0, 0.55);
+      border-radius: 3px;
+    }
+    .radio-panel {
+      background-color: var(--bg-olive);
+      border: 2px solid #3c4536;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.07),
+        0 6px 18px rgba(0, 0, 0, 0.45);
+      border-radius: 3px;
+      color: #e7dec8;
+    }
+    .ink-stamp {
+      border: 2px solid var(--stamp-red);
+      color: var(--stamp-red);
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transform: rotate(-2deg);
+      border-radius: 2px;
+    }
+    .mech-btn {
+      border-radius: 2px;
+      border: 1.5px solid #151411;
+      box-shadow: 0 2px 0 #151411;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+    }
+    .mech-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 0 0 #151411;
+    }
+    .mech-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .led-lamp {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(0, 0, 0, 0.6);
+    }
+    .led-on {
+      background-color: #39d96b;
+      box-shadow: 0 0 7px rgba(57, 217, 107, 0.75);
+    }
+    .led-off {
+      background-color: #464c42;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="notice-bar" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- THANH ĐẦU BÁO CÁO / MÁY ĐIỆN BÁO -->
+  <header class="radio-panel border-x-0 border-t-0 px-4 py-3">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-[#8d241e] border border-[#e3b341] flex items-center justify-center rounded-sm shrink-0">
+          <svg class="w-5 h-5 text-[#f2c94c] fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.2l2.9 6.1 6.7.9-4.9 4.7 1.2 6.6L12 18.2l-5.9 3.3 1.2-6.6-4.9-4.7 6.7-.9L12 2.2z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 text-xs font-telegraph text-[#c7be9e]">
+            <span>TẦN SỐ 2212.44 KHZ</span>
+            <span>•</span>
+            <span>LỊCH SỬ QĐND VIỆT NAM</span>
+          </div>
+          <h1 class="font-stencil text-2xl sm:text-3xl font-bold text-[#f2e8cf] leading-none mt-0.5">
+            MẬT MÃ 22/12
+          </h1>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold">
+        <button id="btn-sound" type="button" onclick="toggleSound()" class="mech-btn bg-[#2f372a] hover:bg-[#3a4434] text-[#ede3ca] px-3 py-1.5 flex items-center gap-1.5">
+          <span id="sound-led" class="led-lamp led-on"></span>
+          <span id="sound-text">Tín hiệu âm: BẬT</span>
+        </button>
+        <button type="button" onclick="toggleMorseSheet()" class="mech-btn bg-[#b88c3a] hover:bg-[#c89a44] text-[#171612] px-3 py-1.5 font-bold">
+          Bảng Morse (A-Z / 0-9)
+        </button>
+        <button type="button" onclick="openResetPrompt()" class="mech-btn bg-[#5e211c] hover:bg-[#752923] text-[#f5e6e4] px-3 py-1.5">
+          Đặt lại ván
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BẢNG TRA MÃ MORSE -->
+  <section id="morse-sheet-panel" class="hidden max-w-5xl w-full mx-auto px-4 pt-4">
+    <div class="dispatch-sheet p-4 sm:p-5">
+      <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[#1c1b17]/25">
+        <div>
+          <span class="text-xs font-telegraph uppercase tracking-wider text-[#555043]">Tài liệu đối chiếu nhanh trên lớp</span>
+          <h2 class="font-stencil text-lg sm:text-xl font-bold text-[#1c1b17]">BẢNG MÃ MORSE QUỐC TẾ (CHẤM "." – GẠCH "-")</h2>
+        </div>
+        <button type="button" onclick="toggleMorseSheet()" class="mech-btn bg-[#232920] text-[#ede3ca] px-2.5 py-1 text-xs font-telegraph">
+          ĐÓNG [X]
+        </button>
+      </div>
+      <div id="morse-sheet-grid" class="mt-3 grid grid-cols-3 sm:grid-cols-6 md:grid-cols-9 gap-1.5 font-telegraph text-xs"></div>
+    </div>
+  </section>
+
+  <!-- THÂN CHÍNH -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5 flex flex-col gap-5">
+    <!-- THANH 14 MẢNH MÃ MORSE TÍCH LŨY -->
+    <section class="radio-panel p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="font-stencil text-sm sm:text-base uppercase tracking-wider text-[#e8c675]">
+            Băng Điện Tín — 14 Mảnh Mã Morse
+          </span>
+          <span id="segment-count" class="font-telegraph text-xs px-2 py-0.5 bg-[#161a14] border border-[#495442] text-[#c7d4be]">
+            0/14 mảnh
+          </span>
+        </div>
+        <a href="#decoder-view" class="font-telegraph text-xs underline text-[#e8c675] hover:text-[#f2c94c]">
+          Xuống ô nối &amp; nhập mã ↓
+        </a>
+      </div>
+
+      <div id="segments-bar" class="grid grid-cols-7 sm:grid-cols-14 gap-1.5"></div>
+
+      <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-telegraph text-[#b9b197]">
+        <span>Mỗi đáp án được mở sẽ xuất 1 mảnh tín hiệu. Có thể giải mã bất cứ lúc nào khi đoán ra đáp án.</span>
+      </div>
+    </section>
+
+    <!-- KHU VỰC 1: CÂU HỎI LỊCH SỬ (1 -> 14) -->
+    <section id="question-view" class="dispatch-sheet p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b-2 border-[#1c1b17]/20">
+        <div class="flex items-center gap-2.5">
+          <span id="q-number-badge" class="font-stencil text-sm sm:text-base bg-[#1c1b17] text-[#f2e8cf] px-3 py-1 rounded-sm">
+            CÂU 01 / 14
+          </span>
+          <span id="q-topic" class="font-telegraph text-xs sm:text-sm font-bold uppercase text-[#555043]">
+            MỐC THÀNH LẬP
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2 bg-[#cfc2a5] border border-[#1c1b17]/40 px-2.5 py-1 rounded-sm">
+          <span class="font-telegraph text-xs text-[#555043]">ĐỒNG HỒ:</span>
+          <span id="clock-text" class="font-telegraph text-base sm:text-lg font-bold text-[#1c1b17] w-7 text-center">25</span>
+          <button id="clock-toggle" type="button" onclick="toggleClock()" class="mech-btn bg-[#232920] text-[#ede3ca] px-2 py-0.5 text-xs font-telegraph">
+            CHẠY
+          </button>
+          <button type="button" onclick="resetClock()" class="mech-btn bg-[#b9ac8e] text-[#1c1b17] px-1.5 py-0.5 text-xs font-telegraph" title="Đặt lại 25 giây">
+            R
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <h2 id="q-prompt" class="text-lg sm:text-xl lg:text-2xl font-extrabold text-[#1c1b17] leading-snug"></h2>
+        <div class="mt-2.5">
+          <button type="button" onclick="toggleHintBox()" class="font-telegraph text-xs underline text-[#555043] hover:text-[#1c1b17]">
+            [+ Gợi ý trinh sát]
+          </button>
+          <p id="q-hint" class="hidden mt-1.5 text-xs sm:text-sm italic text-[#3d382c] bg-[#cfc2a5]/80 border-l-2 border-[#b88c3a] px-3 py-1.5"></p>
+        </div>
+      </div>
+
+      <div id="q-choices" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+      <div id="q-reveal-panel" class="hidden mt-5 bg-[#cfc2a5] border-2 border-[#1c1b17] p-4 rounded-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1 flex-1">
+            <div class="flex items-center gap-2">
+              <span class="ink-stamp px-2 py-0.5 text-xs font-bold">ĐÃ XÁC MINH</span>
+              <span id="q-answer-label" class="font-extrabold text-base sm:text-lg text-[#1c1b17]"></span>
+            </div>
+            <p id="q-detail" class="text-xs sm:text-sm text-[#2d2920] leading-relaxed pt-1"></p>
+          </div>
+
+          <div class="sm:w-44 shrink-0 bg-[#1c1b17] text-[#f2e8cf] p-3 rounded-sm border border-[#b88c3a] text-center">
+            <div class="font-telegraph text-[11px] uppercase text-[#c7be9e]">
+              Mảnh #<span id="q-morse-num">1</span>
+            </div>
+            <div id="q-morse-value" class="font-telegraph text-2xl sm:text-3xl font-bold text-[#f2c94c] tracking-widest my-1">
+              --.-
+            </div>
+            <button type="button" onclick="playSegmentSound(currentQuestion)" class="mech-btn w-full bg-[#2f372a] hover:bg-[#3c4636] text-[#ede3ca] py-1 text-xs font-telegraph">
+              NGHE TÍT-TÈ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-[#1c1b17]/20 flex flex-wrap items-center justify-between gap-2">
+        <button id="btn-prev-q" type="button" onclick="prevQuestion()" class="mech-btn bg-[#cfc2a5] hover:bg-[#c3b494] text-[#1c1b17] px-3.5 py-2 text-xs sm:text-sm font-bold">
+          ← Câu trước
+        </button>
+        <button id="btn-reveal-q" type="button" onclick="revealCurrentAnswer()" class="mech-btn bg-[#8d241e] hover:bg-[#a32a23] text-[#f7efe0] px-5 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wide">
+          Mở đáp án &amp; Lấy mảnh Morse
+        </button>
+        <button id="btn-next-q" type="button" onclick="nextQuestion()" class="mech-btn bg-[#232920] hover:bg-[#2f372b] text-[#f2e8cf] px-4 py-2 text-xs sm:text-sm font-bold">
+          Câu tiếp →
+        </button>
+      </div>
+    </section>
+
+    <!-- KHU VỰC 2: NỐI MÃ MORSE & NHẬP GIẢI MÃ (LUÔN HIỂN THỊ) -->
+    <section id="decoder-view" class="dispatch-sheet p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b-2 border-[#1c1b17]/20">
+        <div>
+          <span class="font-telegraph text-xs uppercase text-[#555043]">Bức điện 14 mảnh • Có thể nhập giải mã bất cứ lúc nào</span>
+          <h2 class="font-stencil text-xl sm:text-2xl font-bold text-[#1c1b17]">
+            NỐI MÃ MORSE &amp; NHẬP TỪ KHÓA GIẢI MÃ
+          </h2>
+        </div>
+        <button type="button" onclick="revealAllSegmentsNow()" class="mech-btn bg-[#cfc2a5] hover:bg-[#c2b291] text-[#1c1b17] px-3 py-1.5 text-xs font-bold">
+          Mở hết 14 mảnh
+        </button>
+      </div>
+
+      <div class="mt-4 bg-[#1c1b17] text-[#f2e8cf] p-4 rounded-sm border-2 border-[#3c4536]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="font-telegraph text-xs uppercase text-[#c7be9e]">Chuỗi tín hiệu nối liền (mảnh chưa mở hiển thị "••")</span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="playCombinedMorse()" class="mech-btn bg-[#b88c3a] hover:bg-[#ca9b44] text-[#171612] px-2.5 py-1 text-xs font-bold font-telegraph">
+              PHÁT TOÀN BỘ
+            </button>
+            <button type="button" onclick="toggleMorseSheet()" class="mech-btn bg-[#2f372a] text-[#ede3ca] px-2.5 py-1 text-xs font-telegraph">
+              BẢNG MORSE
+            </button>
+          </div>
+        </div>
+
+        <div id="joined-segments-row" class="grid grid-cols-7 sm:grid-cols-14 gap-1 text-center mb-3"></div>
+        <div id="joined-morse-line" class="font-telegraph text-sm sm:text-lg font-bold text-[#f2c94c] tracking-wider break-words border-t border-[#38362e] pt-3 text-center"></div>
+      </div>
+
+      <div class="mt-5 bg-[#cfc2a5] border border-[#1c1b17]/35 p-4 rounded-sm">
+        <label for="cipher-guess" class="block font-telegraph text-xs font-bold uppercase text-[#1c1b17] mb-1.5">
+          Nhập đáp án / từ khóa giải mã (có dấu hoặc không dấu):
+        </label>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input
+            id="cipher-guess"
+            type="text"
+            placeholder="Nhập đáp án nếu đã đoán ra..."
+            onkeydown="if(event.key==='Enter') submitCipherGuess()"
+            class="flex-1 px-3.5 py-2.5 bg-[#f4ebd6] border-2 border-[#1c1b17] rounded-sm font-telegraph text-base sm:text-lg font-bold uppercase text-[#1c1b17] focus:outline-none focus:border-[#8d241e]"
+          />
+          <button type="button" onclick="submitCipherGuess()" class="mech-btn bg-[#8d241e] hover:bg-[#a32a23] text-[#f7efe0] px-5 py-2.5 font-stencil text-sm sm:text-base uppercase tracking-wider">
+            GIẢI MÃ
+          </button>
+        </div>
+        <p class="mt-2 font-telegraph text-xs text-[#555043]">
+          Gợi ý: Cụm từ gồm 3 tiếng gắn với truyền thống "Quyết chiến – ...".
+        </p>
+      </div>
+
+      <div id="cipher-solved-box" class="hidden mt-5 bg-[#232920] text-[#f2e8cf] border-2 border-[#b88c3a] p-4 rounded-sm">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-stencil text-lg sm:text-xl font-bold text-[#f2c94c]">
+            THÔNG ĐIỆP ĐƯỢC GIẢI: QUYẾT CHIẾN QUYẾT THẮNG
+          </span>
+          <span class="ink-stamp bg-[#f2e8cf] px-2 py-0.5 text-xs font-bold">HOÀN TẤT</span>
+        </div>
+        <p class="mt-2 text-xs sm:text-sm text-[#ddd3ba] leading-relaxed">
+          Từ 34 chiến sĩ đầu tiên ngày 22/12/1944 đến hôm nay, truyền thống <strong>“Quyết chiến – Quyết thắng”</strong> luôn là ngọn cờ dẫn dắt Quân đội Nhân dân Việt Nam vượt qua mọi thử thách, bảo vệ vững chắc độc lập, chủ quyền Tổ quốc.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- HỘP XÁC NHẬN ĐẶT LẠI VÁN -->
+  <div id="reset-prompt-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="dispatch-sheet max-w-sm w-full p-5">
+      <h3 class="font-stencil text-lg font-bold text-[#1c1b17]">ĐẶT LẠI TOÀN BỘ VÁN CHƠI?</h3>
+      <p class="mt-1.5 text-sm text-[#3d382c]">
+        Các mảnh Morse đã mở sẽ khóa lại và quay về Câu 01.
+      </p>
+      <div class="mt-4 flex justify-end gap-2">
+        <button type="button" onclick="closeResetPrompt()" class="mech-btn bg-[#cfc2a5] text-[#1c1b17] px-3.5 py-1.5 text-xs font-bold">
+          Hủy
+        </button>
+        <button type="button" onclick="confirmResetAll()" class="mech-btn bg-[#8d241e] text-[#f7efe0] px-4 py-1.5 text-xs font-bold">
+          Xác nhận đặt lại
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        num: 1,
+        topic: "MỐC THÀNH LẬP",
+        prompt: "Đội Việt Nam Tuyên truyền Giải phóng quân – tổ chức tiền thân của Quân đội Nhân dân Việt Nam – được thành lập vào ngày nào?",
+        hint: "Ngày 22 tháng 12 năm 1944.",
+        choices: ["A. 19/08/1945", "B. 22/12/1944", "C. 02/09/1945", "D. 30/04/1975"],
+        answerIndex: 1,
+        answerText: "B. Ngày 22/12/1944",
+        detail: "Ngày 22/12/1944, Đội Việt Nam Tuyên truyền Giải phóng quân ra đời theo chỉ thị của lãnh tụ Hồ Chí Minh, đặt nền móng cho Quân đội Nhân dân Việt Nam.",
+        morse: "--.-"
+      },
+      {
+        num: 2,
+        topic: "QUÂN SỐ BAN ĐẦU",
+        prompt: "Trong ngày đầu thành lập tại Cao Bằng, lực lượng này có quân số khởi đầu là bao nhiêu chiến sĩ?",
+        hint: "Gồm 34 chiến sĩ, chia thành 3 tiểu đội.",
+        choices: ["A. 24 chiến sĩ", "B. 34 chiến sĩ", "C. 50 chiến sĩ", "D. 64 chiến sĩ"],
+        answerIndex: 1,
+        answerText: "B. 34 chiến sĩ",
+        detail: "34 chiến sĩ ưu tú được lựa chọn từ các đội du kích Cao – Bắc – Lạng, dưới sự lãnh đạo trực tiếp của chi bộ Đảng.",
+        morse: "..-"
+      },
+      {
+        num: 3,
+        topic: "ĐỊA DANH LỊCH SỬ",
+        prompt: "Lễ thành lập Đội Việt Nam Tuyên truyền Giải phóng quân diễn ra tại địa danh nào ở tỉnh Cao Bằng?",
+        hint: "Thuộc huyện Nguyên Bình, tỉnh Cao Bằng.",
+        choices: ["A. Hang Pác Bó", "B. Rừng Trần Hưng Đạo", "C. Đèo Mã Phục", "D. Bản Nà Ngần"],
+        answerIndex: 1,
+        answerText: "B. Rừng Trần Hưng Đạo (Nguyên Bình, Cao Bằng)",
+        detail: "Tại khu rừng nằm giữa hai tổng Hoàng Hoa Thám và Trần Hưng Đạo (Nguyên Bình, Cao Bằng), lễ thành lập đã diễn ra trang nghiêm.",
+        morse: "-.--"
+      },
+      {
+        num: 4,
+        topic: "NGƯỜI CHỈ HUY ĐẦU TIÊN",
+        prompt: "Ai là người được giao trực tiếp tổ chức, lãnh đạo và chỉ huy Đội Việt Nam Tuyên truyền Giải phóng quân từ ngày đầu thành lập?",
+        hint: "Vị Đại tướng đầu tiên của Quân đội Nhân dân Việt Nam.",
+        choices: ["A. Đồng chí Võ Nguyên Giáp", "B. Đồng chí Chu Văn Tấn", "C. Đồng chí Văn Tiến Dũng", "D. Đồng chí Nguyễn Chí Thanh"],
+        answerIndex: 0,
+        answerText: "A. Đồng chí Võ Nguyên Giáp",
+        detail: "Đồng chí Võ Nguyên Giáp trực tiếp tuyên bố thành lập Đội và chỉ huy giành thắng lợi ngay sau đó ở Phai Khắt và Nà Ngần.",
+        morse: "."
+      },
+      {
+        num: 5,
+        topic: "TRẬN ĐÁNH MỞ MÀN",
+        prompt: "Chỉ 1 – 2 ngày sau khi thành lập, lực lượng đã xuất quân giành thắng lợi liên tiếp ở hai đồn nào?",
+        hint: "Thuộc huyện Nguyên Bình, tỉnh Cao Bằng.",
+        choices: ["A. Phai Khắt và Nà Ngần", "B. Đông Khê và Thất Khê", "C. Bản Trại và Nghĩa Lộ", "D. Mường Thanh và Him Lam"],
+        answerIndex: 0,
+        answerText: "A. Phai Khắt và Nà Ngần",
+        detail: "Thắng lợi giòn giã tại Phai Khắt (25/12/1944) và Nà Ngần (26/12/1944) đã mở đầu truyền thống đánh thắng ngay từ trận đầu.",
+        morse: "-"
+      },
+      {
+        num: 6,
+        topic: "GƯƠNG CHIẾN ĐẤU",
+        prompt: "Người anh hùng lực lượng vũ trang nào đã lấy thân mình làm giá súng cho đồng đội bắn máy bay địch trong chiến dịch Điện Biên Phủ?",
+        hint: "Anh hùng liệt sĩ quê ở Cao Bằng, hy sinh năm 1953.",
+        choices: ["A. Bế Văn Đàn", "B. Phan Đình Giót", "C. Tô Vĩnh Diện", "D. Trần Can"],
+        answerIndex: 0,
+        answerText: "A. Anh hùng Bế Văn Đàn",
+        detail: "Trong trận Mường Pồn (Điện Biên Phủ, 1953), khi đồng đội chưa có chỗ đặt trung liên, Bế Văn Đàn đã đặt súng lên vai mình để tiêu diệt hỏa lực địch.",
+        morse: "-.-."
+      },
+      {
+        num: 7,
+        topic: "CHIẾN DỊCH LỊCH SỬ",
+        prompt: "Chiến thắng lịch sử nào năm 1954 đã kết thúc thắng lợi cuộc kháng chiến chống thực dân Pháp?",
+        hint: "Chiến dịch ở Tây Bắc nổi tiếng “lừng lẫy năm châu, chấn động địa cầu”.",
+        choices: ["A. Chiến dịch Việt Bắc 1947", "B. Chiến dịch Biên giới 1950", "C. Chiến dịch Điện Biên Phủ 1954", "D. Chiến dịch Tây Nguyên 1975"],
+        answerIndex: 2,
+        answerText: "C. Chiến dịch Điện Biên Phủ 1954",
+        detail: "Ngày 07/05/1954, chiến dịch Điện Biên Phủ toàn thắng, đập tan tập đoàn cứ điểm mạnh nhất của thực dân Pháp ở Đông Dương.",
+        morse: "...."
+      },
+      {
+        num: 8,
+        topic: "ĐƯỜNG TRƯỜNG SƠN",
+        prompt: "Tuyến đường vận tải chiến lược chi viện cho miền Nam trong kháng chiến chống Mỹ mang tên Bác Hồ là tuyến đường nào?",
+        hint: "Còn gọi là đường Trường Sơn.",
+        choices: ["A. Đường Hồ Chí Minh trên bộ", "B. Đường số 4", "C. Đường Thiên Lý", "D. Đường 18"],
+        answerIndex: 0,
+        answerText: "A. Đường Hồ Chí Minh (Đường Trường Sơn)",
+        detail: "Đoàn 559 – Đường Hồ Chí Minh huyền thoại đã vượt bom đạn, núi rừng Trường Sơn để chi viện sức người, sức của cho chiến trường miền Nam.",
+        morse: ".."
+      },
+      {
+        num: 9,
+        topic: "GƯƠNG LẤP LỖ CHÂU MAI",
+        prompt: "Anh hùng lực lượng vũ trang nào đã lấy thân mình lấp lỗ châu mai của địch trong chiến dịch Điện Biên Phủ?",
+        hint: "Anh hùng liệt sĩ quê Hà Tĩnh, hy sinh năm 1954.",
+        choices: ["A. Phan Đình Giót", "B. La Văn Cầu", "C. Cù Chính Lan", "D. Nguyễn Viết Xuân"],
+        answerIndex: 0,
+        answerText: "A. Anh hùng Phan Đình Giót",
+        detail: "Trong đợt tấn công đồi Him Lam (13/03/1954), Phan Đình Giót dũng cảm lao lên lấy thân mình lấp lỗ châu mai, mở đường cho đồng đội xung phong.",
+        morse: "."
+      },
+      {
+        num: 10,
+        topic: "GƯƠNG CHÈN PHÁO",
+        prompt: "Anh hùng nào đã lấy thân mình chèn pháo khỏi trôi xuống vực khi kéo pháo vào trận địa Điện Biên Phủ?",
+        hint: "Câu nói nổi tiếng: “Thà hy sinh chứ không để mất pháo”.",
+        choices: ["A. Tô Vĩnh Diện", "B. Bế Văn Đàn", "C. Trần Can", "D. Võ Thị Sáu"],
+        answerIndex: 0,
+        answerText: "A. Anh hùng Tô Vĩnh Diện",
+        detail: "Đêm 01/02/1954, Tô Vĩnh Diện đã dũng cảm lấy thân mình chèn bánh pháo, giữ vững khẩu pháo cho chiến dịch.",
+        morse: "-."
+      },
+      {
+        num: 11,
+        topic: "CHIẾN CÔNG MÙA XUÂN 1975",
+        prompt: "Chiến dịch lịch sử mùa Xuân năm 1975 mang tên Bác Hồ đã kết thúc thắng lợi vào ngày nào?",
+        hint: "Ngày thống nhất đất nước: 30/04/1975.",
+        choices: ["A. 26/03/1975", "B. 19/04/1975", "C. 30/04/1975", "D. 02/05/1975"],
+        answerIndex: 2,
+        answerText: "C. Ngày 30/04/1975",
+        detail: "Trưa 30/04/1975, các cánh quân tiến vào Dinh Độc Lập, hoàn thành trọn vẹn cuộc kháng chiến chống Mỹ cứu nước.",
+        morse: "--.-"
+      },
+      {
+        num: 12,
+        topic: "DANH HIỆU TRUYỀN THỐNG",
+        prompt: "Nhân dân ta trìu mến gọi người chiến sĩ Quân đội Nhân dân Việt Nam bằng danh hiệu cao quý nào?",
+        hint: "Gắn liền với hình ảnh vị lãnh tụ kính yêu của dân tộc.",
+        choices: ["A. Bộ đội Cụ Hồ", "B. Chiến sĩ Điện Biên", "C. Vệ quốc quân", "D. Du kích Ba Tơ"],
+        answerIndex: 0,
+        answerText: "A. Bộ đội Cụ Hồ",
+        detail: "Danh hiệu “Bộ đội Cụ Hồ” kết tinh phẩm chất trung với Đảng, hiếu với dân, sẵn sàng chiến đấu, hy sinh vì độc lập dân tộc và hạnh phúc của Nhân dân.",
+        morse: "..-"
+      },
+      {
+        num: 13,
+        topic: "NGÀY TRUYỀN THỐNG QUỐC PHÒNG",
+        prompt: "Bên cạnh Ngày thành lập Quân đội Nhân dân Việt Nam (22/12/1944), ngày 22/12 hằng năm còn là ngày gì?",
+        hint: "Được tổ chức từ năm 1989 nhân kỷ niệm 45 năm ngày thành lập Quân đội.",
+        choices: [
+          "A. Ngày Hội Quốc phòng toàn dân",
+          "B. Ngày Truyền thống Thanh niên xung phong",
+          "C. Ngày Biên phòng toàn dân",
+          "D. Ngày Dân quân tự vệ"
+        ],
+        answerIndex: 0,
+        answerText: "A. Ngày Hội Quốc phòng toàn dân",
+        detail: "Ngày 22/12 hằng năm là dịp toàn dân củng cố nền quốc phòng toàn dân vững mạnh, gắn bó máu thịt giữa quân và dân.",
+        morse: "-.--"
+      },
+      {
+        num: 14,
+        topic: "NHIỆM VỤ THỜI BÌNH",
+        prompt: "Ngày nay, bên cạnh nhiệm vụ bảo vệ chủ quyền, lãnh thổ, Quân đội Nhân dân Việt Nam còn tích cực tham gia hoạt động nào?",
+        hint: "Giúp dân khắc phục thiên tai và tham gia lực lượng quốc tế của Liên Hợp Quốc.",
+        choices: [
+          "A. Cứu hộ cứu nạn, phòng chống thiên tai",
+          "B. Gìn giữ hòa bình Liên Hợp Quốc",
+          "C. Xây dựng vùng biên giới, hải đảo",
+          "D. Cả A, B và C đều đúng"
+        ],
+        answerIndex: 3,
+        answerText: "D. Cả A, B và C đều đúng",
+        detail: "Bộ đội Cụ Hồ luôn sát cánh cùng Nhân dân trong bão lũ, thiên tai và góp phần giữ gìn hòa bình trên thế giới.",
+        morse: "-"
+      }
+    ];
+
+    const MORSE_TABLE = {
+      A: ".-",    B: "-...",  C: "-.-.",  D: "-..",   E: ".",     F: "..-.",
+      G: "--.",   H: "....",  I: "..",    J: ".---",  K: "-.-",   L: ".-..",
+      M: "--",    N: "-.",    O: "---",   P: ".--.",  Q: "--.-",  R: ".-.",
+      S: "...",   T: "-",     U: "..-",   V: "...-",  W: ".--",   X: "-..-",
+      Y: "-.--",  Z: "--..",
+      "0": "-----", "1": ".----", "2": "..---", "3": "...--", "4": "....-",
+      "5": ".....", "6": "-....", "7": "--...", "8": "---..", "9": "----."
+    };
+
+    let currentQuestion = 0;
+    let revealedList = Array(QUESTIONS.length).fill(false);
+    let pickedChoice = Array(QUESTIONS.length).fill(null);
+    let showHint = false;
+    let cipherSolved = false;
+
+    let timeLeft = 25;
+    let clockTimer = null;
+    let clockRunning = false;
+
+    let soundOn = true;
+    let audioCtx = null;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function beep(ms, delayMs, hz) {
+      if (!soundOn) return;
+      try {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const start = ctx.currentTime + delayMs / 1000;
+        const dur = ms / 1000;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(hz, start);
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.exponentialRampToValueAtTime(0.18, start + 0.012);
+        gain.gain.setValueAtTime(0.18, start + dur - 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + dur + 0.02);
+      } catch (err) {}
+    }
+
+    function playMorsePattern(code) {
+      if (!soundOn) {
+        pushNotice("Tín hiệu âm đang tắt.");
+        return;
+      }
+      let offset = 0;
+      const dit = 80;
+      const dah = 230;
+      const space = 80;
+      const pause = 200;
+      for (let i = 0; i < code.length; i++) {
+        const c = code[i];
+        if (c === ".") {
+          beep(dit, offset, 660);
+          offset += dit + space;
+        } else if (c === "-") {
+          beep(dah, offset, 660);
+          offset += dah + space;
+        } else if (c === "/" || c === " ") {
+          offset += pause;
+        }
+      }
+    }
+
+    function playSegmentSound(index) {
+      playMorsePattern(QUESTIONS[index].morse);
+    }
+
+    function playCombinedMorse() {
+      const full = QUESTIONS.map(q => q.morse).join(" / ");
+      playMorsePattern(full);
+      pushNotice("Đang phát chuỗi 14 mảnh Morse...");
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById("sound-led").className = "led-lamp " + (soundOn ? "led-on" : "led-off");
+      document.getElementById("sound-text").textContent = soundOn ? "Tín hiệu âm: BẬT" : "Tín hiệu âm: TẮT";
+      if (soundOn) beep(70, 0, 740);
+    }
+
+    function pushNotice(msg) {
+      const box = document.getElementById("notice-bar");
+      const item = document.createElement("div");
+      item.className = "pointer-events-auto bg-[#1c1b17] text-[#f2e8cf] border-l-4 border-[#b88c3a] px-3.5 py-2 text-xs font-telegraph shadow-lg";
+      item.textContent = msg;
+      box.appendChild(item);
+      setTimeout(() => {
+        item.style.opacity = "0";
+        item.style.transition = "opacity 0.25s";
+        setTimeout(() => item.remove(), 250);
+      }, 2400);
+    }
+
+    function buildMorseSheet() {
+      const grid = document.getElementById("morse-sheet-grid");
+      grid.innerHTML = Object.entries(MORSE_TABLE).map(([sym, code]) => `
+        <button type="button" onclick="playMorsePattern('${code}')" class="bg-[#cfc2a5] hover:bg-[#c2b291] border border-[#1c1b17]/35 p-1.5 text-center rounded-sm">
+          <div class="font-bold text-[#1c1b17]">${sym}</div>
+          <div class="text-[#7a1e18] font-bold">${code}</div>
+        </button>
+      `).join("");
+    }
+
+    function toggleMorseSheet() {
+      document.getElementById("morse-sheet-panel").classList.toggle("hidden");
+    }
+
+    function renderSegmentsBar() {
+      const bar = document.getElementById("segments-bar");
+      bar.innerHTML = "";
+      let opened = 0;
+      QUESTIONS.forEach((q, idx) => {
+        const isOpen = revealedList[idx];
+        if (isOpen) opened++;
+        const isCurrent = idx === currentQuestion;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => {
+          currentQuestion = idx;
+          showHint = false;
+          resetClock();
+          renderScreen();
+        };
+        btn.className = `p-1.5 rounded-sm border text-center transition ${
+          isOpen
+            ? "bg-[#171b15] border-[#b88c3a] text-[#f2c94c]"
+            : "bg-[#191d17] border-[#384033] text-[#7f8779]"
+        } ${isCurrent ? "ring-2 ring-[#f2c94c]" : ""}`;
+        btn.innerHTML = `
+          <div class="font-telegraph text-[9px] uppercase opacity-80">#${q.num}</div>
+          <div class="font-telegraph text-xs sm:text-sm font-bold mt-0.5 truncate">${isOpen ? q.morse : "••"}</div>
+        `;
+        bar.appendChild(btn);
+      });
+      document.getElementById("segment-count").textContent = `${opened}/${QUESTIONS.length} mảnh`;
+    }
+
+    function renderQuestionView() {
+      const q = QUESTIONS[currentQuestion];
+      const isOpen = revealedList[currentQuestion];
+      document.getElementById("q-number-badge").textContent = `CÂU ${String(q.num).padStart(2, "0")} / 14`;
+      document.getElementById("q-topic").textContent = q.topic;
+      document.getElementById("q-prompt").textContent = q.prompt;
+
+      const hintEl = document.getElementById("q-hint");
+      hintEl.textContent = q.hint;
+      hintEl.classList.toggle("hidden", !showHint);
+
+      const choicesBox = document.getElementById("q-choices");
+      choicesBox.innerHTML = "";
+      q.choices.forEach((label, cIdx) => {
+        const picked = pickedChoice[currentQuestion] === cIdx;
+        const rightAns = q.answerIndex === cIdx;
+        let cls = "bg-[#cfc2a5]/75 hover:bg-[#c5b696] border-[#1c1b17]/35 text-[#1c1b17]";
+        if (isOpen) {
+          if (rightAns) {
+            cls = "bg-[#232920] border-[#232920] text-[#f2e8cf]";
+          } else if (picked) {
+            cls = "bg-[#8d241e]/15 border-[#8d241e] text-[#6e1b16]";
+          } else {
+            cls = "bg-[#cfc2a5]/45 border-[#1c1b17]/20 text-[#666052]";
+          }
+        } else if (picked) {
+          cls = "bg-[#b88c3a]/30 border-[#1c1b17] text-[#1c1b17]";
+        }
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => {
+          if (revealedList[currentQuestion]) return;
+          pickedChoice[currentQuestion] = cIdx;
+          beep(55, 0, 500);
+          renderQuestionView();
+        };
+        btn.className = `mech-btn text-left p-3 text-xs sm:text-sm font-bold ${cls}`;
+        btn.textContent = label;
+        choicesBox.appendChild(btn);
+      });
+
+      const panel = document.getElementById("q-reveal-panel");
+      const revealBtn = document.getElementById("btn-reveal-q");
+      if (isOpen) {
+        panel.classList.remove("hidden");
+        document.getElementById("q-answer-label").textContent = q.answerText;
+        document.getElementById("q-detail").textContent = q.detail;
+        document.getElementById("q-morse-num").textContent = q.num;
+        document.getElementById("q-morse-value").textContent = q.morse;
+        revealBtn.textContent = `Đã mở mảnh #${q.num} (${q.morse})`;
+      } else {
+        panel.classList.add("hidden");
+        revealBtn.textContent = "Mở đáp án & Lấy mảnh Morse";
+      }
+
+      document.getElementById("btn-prev-q").disabled = currentQuestion === 0;
+      const nextBtn = document.getElementById("btn-next-q");
+      nextBtn.textContent = currentQuestion === QUESTIONS.length - 1 ? "Xuống ô giải mã ↓" : "Câu tiếp →";
+    }
+
+    function toggleHintBox() {
+      showHint = !showHint;
+      renderQuestionView();
+    }
+
+    function revealCurrentAnswer() {
+      stopClock();
+      const firstTime = !revealedList[currentQuestion];
+      revealedList[currentQuestion] = true;
+      renderScreen();
+      playSegmentSound(currentQuestion);
+
+      if (firstTime) {
+        const count = revealedList.filter(Boolean).length;
+        pushNotice(
+          count === QUESTIONS.length
+            ? "Đã mở đủ 14/14 mảnh Morse!"
+            : `Đã nhận mảnh #${QUESTIONS[currentQuestion].num}: ${QUESTIONS[currentQuestion].morse}`
+        );
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        showHint = false;
+        resetClock();
+        renderScreen();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentQuestion < QUESTIONS.length - 1) {
+        currentQuestion++;
+        showHint = false;
+        resetClock();
+        renderScreen();
+      } else {
+        document.getElementById("decoder-view").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function revealAllSegmentsNow() {
+      revealedList = Array(QUESTIONS.length).fill(true);
+      renderScreen();
+      pushNotice("Đã mở toàn bộ 14 mảnh Morse.");
+    }
+
+    function renderDecoderView() {
+      const row = document.getElementById("joined-segments-row");
+      row.innerHTML = QUESTIONS.map((q, i) => {
+        const isOpen = revealedList[i];
+        return `
+          <div class="bg-[#252b22] border ${isOpen ? "border-[#b88c3a]" : "border-[#384033]"} p-1 rounded-sm">
+            <div class="font-telegraph text-[9px] text-[#a7b29e]">#${i + 1}</div>
+            <div class="font-telegraph text-xs sm:text-sm font-bold ${isOpen ? "text-[#f2c94c]" : "text-[#7f8779]"} mt-0.5">${isOpen ? q.morse : "••"}</div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("joined-morse-line").textContent = QUESTIONS
+        .map((q, i) => (revealedList[i] ? q.morse : "••"))
+        .join(" / ");
+      document.getElementById("cipher-solved-box").classList.toggle("hidden", !cipherSolved);
+    }
+
+    function simplifyText(s) {
+      return s
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/Đ/g, "D")
+        .replace(/[^a-zA-Z0-9]/g, "")
+        .toUpperCase();
+    }
+
+    function submitCipherGuess() {
+      const input = document.getElementById("cipher-guess");
+      const val = simplifyText(input.value);
+      if (!val) {
+        pushNotice("Hãy nhập từ khóa trước khi bấm Giải mã.");
+        return;
+      }
+      if (val === "QUYETCHIENQUYT" || val === "QUYETCHIEN" || val === "QUYETCHIENQUYETTHANG" || val === "QUYETTHANG") {
+        cipherSolved = true;
+        document.getElementById("cipher-solved-box").classList.remove("hidden");
+        beep(110, 0, 587.33);
+        beep(110, 130, 783.99);
+        beep(260, 260, 880);
+        pushNotice("Giải mã chính xác!");
+      } else {
+        beep(180, 0, 240);
+        pushNotice("Chưa khớp. Kiểm tra lại ký tự hoặc từ khóa.");
+      }
+    }
+
+    function drawClock() {
+      const el = document.getElementById("clock-text");
+      el.textContent = String(timeLeft).padStart(2, "0");
+      el.className = "font-telegraph text-base sm:text-lg font-bold w-7 text-center " +
+        (timeLeft <= 5 ? "text-[#8d241e]" : "text-[#1c1b17]");
+      document.getElementById("clock-toggle").textContent = clockRunning ? "DỪNG" : "CHẠY";
+    }
+
+    function toggleClock() {
+      if (clockRunning) {
+        stopClock();
+      } else {
+        if (timeLeft <= 0) timeLeft = 25;
+        clockRunning = true;
+        drawClock();
+        clockTimer = setInterval(() => {
+          timeLeft--;
+          if (timeLeft <= 0) {
+            timeLeft = 0;
+            stopClock();
+            beep(300, 0, 440);
+            pushNotice("Hết giờ câu hỏi.");
+          }
+          drawClock();
+        }, 1000);
+      }
+    }
+
+    function stopClock() {
+      clockRunning = false;
+      if (clockTimer) {
+        clearInterval(clockTimer);
+        clockTimer = null;
+      }
+      drawClock();
+    }
+
+    function resetClock() {
+      stopClock();
+      timeLeft = 25;
+      drawClock();
+    }
+
+    function openResetPrompt() {
+      document.getElementById("reset-prompt-modal").classList.remove("hidden");
+    }
+
+    function closeResetPrompt() {
+      document.getElementById("reset-prompt-modal").classList.add("hidden");
+    }
+
+    function confirmResetAll() {
+      closeResetPrompt();
+      currentQuestion = 0;
+      revealedList = Array(QUESTIONS.length).fill(false);
+      pickedChoice = Array(QUESTIONS.length).fill(null);
+      showHint = false;
+      cipherSolved = false;
+      document.getElementById("cipher-guess").value = "";
+      resetClock();
+      renderScreen();
+      pushNotice("Đã đặt lại ván chơi.");
+    }
+
+    function renderScreen() {
+      renderSegmentsBar();
+      renderQuestionView();
+      renderDecoderView();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      buildMorseSheet();
+      drawClock();
+      renderScreen();
+    });
+  </script>
+</body>
+</html>
